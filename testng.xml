@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!--
+    Fisierul testng.xml spune TestNG:
+    - cum se numeste suita de teste
+    - ce clase/pachete sa ruleze
+    - in ce ordine
+-->
+<suite name="HapifyMe API Test Suite" verbose="2">
+    <test name="User Lifecycle E2E Test">
+        <classes>
+            <class name="com.hapifyme.api.tests.UserLifecycleTest"/>
+        </classes>
+    </test>
+</suite>
