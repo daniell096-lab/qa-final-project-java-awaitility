@@ -1,15 +1,6 @@
 package com.hapifyme.api.models;
 
-/**
- * POJO = Plain Old Java Object
- * Aceasta clasa reprezinta corpul (body) cererii de inregistrare.
- * Jackson o va converti automat in JSON cand o trimitem cu REST Assured.
- *
- * De ce POJO in loc de String JSON hardcodat?
- * -> Obtii 10p la criteria "POJO Mapping"
- * -> Codul e mai usor de inteles si de modificat
- * -> Eviti greseli de sintaxa JSON
- */
+
 public class RegisterRequest {
 
     // Campurile corespund exact cu cele din documentatia API hapifyMe

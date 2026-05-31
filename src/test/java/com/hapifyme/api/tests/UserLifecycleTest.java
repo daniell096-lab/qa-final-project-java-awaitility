@@ -13,26 +13,10 @@ import org.testng.annotations.Test;
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.*;
 
-/**
- * Test End-to-End (E2E) pentru ciclul de viata al unui utilizator pe hapifyMe.
- *
- * Ordinea testelor este importanta! TestNG le ruleaza in ordinea in care sunt declarate
- * datorita atributului priority si a dependentelor (dependsOnMethods).
- *
- * Fluxul complet:
- *  1. Register       -> cream un user nou cu email unic
- *  2. Awaitility     -> asteptam generarea confirmation_token
- *  3. Confirm Email  -> activam contul
- *  4. Login          -> obtinem Bearer Token
- *  5. Read Profile   -> verificam datele
- *  6. Update Profile -> modificam numele
- *  7. Delete         -> stergem userul
- *  8. Negative Check -> verificam ca userul nu mai exista
- */
 public class UserLifecycleTest {
 
     // Constante - URL-ul de baza al API-ului
-    private static final String BASE_URL = "https://test.hapifyme.com/api";
+    private static final String BASE_URL = "https://apps.qualiadept.eu/hapifyme/api";
 
     // -----------------------------------------------------------------------
     // Variabile de stare - se populeaza pe parcursul testelor
@@ -46,10 +30,6 @@ public class UserLifecycleTest {
     private String confirmToken; // Obtinut cu Awaitility
     private String bearerToken;  // Obtinut la Login, folosit la Update/Delete
 
-    /**
-     * BeforeClass ruleaza O SINGURA DATA inainte de toate testele din aceasta clasa.
-     * Configuram REST Assured sa stie URL-ul de baza, astfel nu trebuie sa-l repetam.
-     */
     @BeforeClass
     public void setUp() {
         baseURI = BASE_URL;

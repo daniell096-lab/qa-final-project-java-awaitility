@@ -6,35 +6,10 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
-/**
- * Clasa utilitara pentru polling asincron cu Awaitility.
- *
- * Ce este polling-ul?
- * -> In loc sa asteptam fix X secunde (Thread.sleep - metoda proasta),
- *    verificam periodic daca conditia s-a indeplinit.
- * -> Economisim timp si evitam teste instabile (flaky tests).
- *
- * Aceasta clasa este "inima" temei tale - demonstreaza ca stii Awaitility.
- */
 public class ApiPoller {
 
-    private static final String BASE_URL = "https://test.hapifyme.com/api";
+    private static final String BASE_URL = "https://apps.qualiadept.eu/hapifyme/api";
 
-    /**
-     * Asteapta ca endpoint-ul /user/retrieve_token.php sa returneze
-     * un confirmation_token care NU este null.
-     *
-     * Cum functioneaza pas cu pas:
-     * 1. Awaitility apeleaza lambada din untilAsserted() la fiecare 2 secunde.
-     * 2. Daca aserțiunea (.body notNullValue) esueaza, Awaitility prinde eroarea
-     *    si mai asteapta 2 secunde, apoi incearca din nou.
-     * 3. Daca in 20 de secunde conditia nu se indeplineste -> ConditionTimeoutException.
-     * 4. Daca conditia se indeplineste -> metoda returneaza token-ul.
-     *
-     * @param apiKey   Cheia API obtinuta la Register
-     * @param email    Email-ul utilizatorului pentru care asteptam token-ul
-     * @return         Token-ul de confirmare ca String
-     */
     public static String waitForConfirmationToken(String apiKey, String email) {
         System.out.println("[ApiPoller] Astept generarea token-ului pentru: " + email);
 

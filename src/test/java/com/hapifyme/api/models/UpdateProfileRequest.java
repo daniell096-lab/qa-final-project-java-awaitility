@@ -1,9 +1,6 @@
 package com.hapifyme.api.models;
 
-/**
- * POJO pentru cererea de actualizare a profilului.
- * Trimitem PUT /user/update_profile.php cu aceste date.
- */
+
 public class UpdateProfileRequest {
 
     private String first_name;
